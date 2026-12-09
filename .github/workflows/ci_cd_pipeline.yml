@@ -10,7 +10,7 @@ on:
 
 jobs:
   ci-validate-airflow-and-dbt:
-    name: CI - Lint Airflow DAGs & Compile dbt Models
+    name: CI - Lint Airflow DAGs, Parse & Run Live dbt Tests
     runs-on: ubuntu-latest
 
     steps:
@@ -41,3 +41,15 @@ jobs:
         run: |
           cp profiles.ci.yml profiles.yml
           dbt parse --profiles-dir . --profile ride_sharing_dwh
+
+      - name: Run Live dbt Data Quality Tests against Supabase
+        working-directory: dbt_project
+        env:
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          DB_PORT: ${{ secrets.DB_PORT }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+        run: |
+          cp profiles.ci.yml profiles.yml
+          dbt test --profiles-dir . --profile ride_sharing_dwh
