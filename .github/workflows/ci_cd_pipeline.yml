@@ -2,9 +2,11 @@ name: Ride-Sharing DWH CI/CD Pipeline
 
 on:
   push:
-    branches: [ "main" ]
+    branches:
+      - main
   pull_request:
-    branches: [ "main" ]
+    branches:
+      - main
 
 jobs:
   ci-validate-airflow-and-dbt:
@@ -20,16 +22,15 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install Linter & dbt-oss
+      - name: Install Linter and dbt-oss
         run: |
           python -m pip install --upgrade pip
           pip install flake8 dbt-core dbt-postgres
 
-      - name: Lint Airflow DAGs & Python Scripts
-        run: |
-          flake8 dags/ --count --select=E9,F63,F7,F82 --show-source --statistics
+      - name: Lint Airflow DAGs
+        run: flake8 dags/ --count --select=E9,F63,F7,F82 --show-source --statistics
 
-- name: Parse & Compile dbt Project
+      - name: Parse dbt Project
         working-directory: dbt_project
         env:
           DB_HOST: localhost
