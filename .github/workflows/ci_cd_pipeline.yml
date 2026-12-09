@@ -1,5 +1,36 @@
-- name: Parse & Compile dbt Project
-        working-directory: ./dbt_project
+name: Ride-Sharing DWH CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  ci-validate-airflow-and-dbt:
+    name: CI - Lint Airflow DAGs & Compile dbt Models
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Linter & dbt-oss
+        run: |
+          python -m pip install --upgrade pip
+          pip install flake8 dbt-core dbt-postgres
+
+      - name: Lint Airflow DAGs & Python Scripts
+        run: |
+          flake8 dags/ --count --select=E9,F63,F7,F82 --show-source --statistics
+
+      - name: Parse & Compile dbt Project
+        working-directory: dbt_project
         env:
           DB_HOST: localhost
           DB_USER: ci_user
