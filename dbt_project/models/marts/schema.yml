@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: dim_drivers
+    columns:
+      - name: driver_sk
+        tests:
+          - unique
+          - not_null
+      - name: driver_id
+        tests:
+          - not_null
+
+  - name: dim_riders
+    columns:
+      - name: rider_sk
+        tests:
+          - unique
+          - not_null
+      - name: rider_id
+        tests:
+          - not_null
+
+  - name: fct_rides_enriched
+    columns:
+      - name: ride_id
+        tests:
+          - unique
+          - not_null
+
+  - name: recon_ride_settlements
+    columns:
+      - name: ride_id
+        tests:
+          - not_null
+      - name: reconciliation_status
+        tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - 'matched'
+                  - 'amount_mismatch'
+                  - 'missing_erp_settlement'
+                  - 'cash_ride_no_gateway'
+                  - 'unsettled_non_completed'
+                  - 'orphan_erp_settlement'

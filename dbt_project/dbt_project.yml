@@ -1,0 +1,30 @@
+name: 'ride_sharing_dwh'
+version: '1.0.0'
+config-version: 2
+
+profile: 'ride_sharing_dwh'
+
+model-paths: ["models"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  ride_sharing_dwh:
+    staging:
+      +schema: silver
+      +materialized: table
+    marts:
+      +schema: gold
+      +materialized: table
+snapshots:
+  ride_sharing_dwh:
+    +target_schema: ride_silver
+    +strategy: check
+    +unique_key: driver_id
+    +check_cols: ['vehicle_type', 'assigned_zone', 'account_status', 'credit_limit']

@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: ride_bronze
+    schema: ride_bronze
+    tables:
+      - name: raw_oltp_drivers
+      - name: raw_oltp_riders
+      - name: raw_oltp_rides
+      - name: raw_erp_settlements
+      - name: raw_weather_hourly

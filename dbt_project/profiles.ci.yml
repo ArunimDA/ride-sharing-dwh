@@ -1,0 +1,12 @@
+ride_sharing_dwh:
+  target: ci
+  outputs:
+    ci:
+      type: postgres
+      host: "{{ env_var('DB_HOST', 'localhost') }}"
+      user: "{{ env_var('DB_USER', 'postgres') }}"
+      password: "{{ env_var('DB_PASSWORD', 'postgres') }}"
+      port: "{{ env_var('DB_PORT', '5432') | as_number }}"
+      dbname: "{{ env_var('DB_NAME', 'postgres') }}"
+      schema: ride_silver
+      threads: 2

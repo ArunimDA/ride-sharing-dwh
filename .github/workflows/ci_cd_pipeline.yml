@@ -1,0 +1,12 @@
+- name: Parse & Compile dbt Project
+        working-directory: ./dbt_project
+        env:
+          DB_HOST: localhost
+          DB_USER: ci_user
+          DB_PASSWORD: ci_password
+          DB_PORT: "5432"
+          DB_NAME: postgres
+        run: |
+          cp profiles.ci.yml profiles.yml
+          dbt parse --profiles-dir . --profile ride_sharing_dwh
+          dbt compile --profiles-dir . --profile ride_sharing_dwh
